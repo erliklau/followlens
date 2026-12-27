@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "followlens",
+  "version": "0.1.0",
+  "description": "Research posts from X accounts you follow using an authorized, read-only X MCP connection.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FollowLens",
+        "shortDescription": "Search posts from people you follow.",
+        "longDescription": "Find relevant public posts from accounts you follow, with source links and explicit coverage limits. Requires an authorized read-only X MCP connection.",
+        "capabilities": ["Read"],
+        "defaultPrompt": [
+          "Find posts about remote education from people I follow.",
+          "Summarize noteworthy technology posts from my following network in the last 24 hours."
+        ]
+      }
+    }
+  }
+}
