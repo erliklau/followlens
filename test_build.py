@@ -16,7 +16,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(auth["client"]["tokenEndpointAuthMethod"], "none")
         self.assertEqual(auth["client"]["mode"], "provided")
         self.assertNotIn("clientSecret", auth["client"])
-        self.assertEqual(auth["baseScopes"], SCOPES)
+        self.assertEqual(auth["baseScopes"], ["tweet.read", "users.read", "follows.read"])
+        self.assertEqual(auth["defaultScopes"], [])
 
     def test_persistent_is_opt_in(self):
         def scopes(p):
@@ -24,8 +25,22 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("offline.access", scopes(False))
         self.assertIn("offline.access", scopes(True))
 
-    def test_no_write_scopes(self):
-        self.assertFalse(any(s.endswith(".write") or s.startswith("dm.") for s in SCOPES))
+    def test_bookmarks_are_opt_in(self):
+        def scopes(bookmarks):
+            return config("example_client_123", bookmarks=bookmarks)["mcpServers"]["x-readonly"]["extensions"]["com.openai"]["auth"]["baseScopes"]
+        self.assertNotIn("bookmark.read", scopes(False))
+        self.assertEqual(scopes(True), list(SCOPES) + ["bookmark.read"])
+
+    def test_scope_combinations(self):
+        for persistent in (False, True):
+            for bookmarks in (False, True):
+                with self.subTest(persistent=persistent, bookmarks=bookmarks):
+                    auth = config("example_client_123", persistent, bookmarks)["mcpServers"]["x-readonly"]["extensions"]["com.openai"]["auth"]
+                    expected = list(SCOPES) + (["bookmark.read"] if bookmarks else []) + (["offline.access"] if persistent else [])
+                    self.assertEqual(auth["baseScopes"], expected)
+                    self.assertEqual(auth["defaultScopes"], [])
+                    self.assertFalse(any(s.endswith(".write") or s.startswith("dm.") for s in auth["baseScopes"]))
+
 
     def test_invalid_id(self):
         for invalid in ("", "YOUR_OAUTH2_CLIENT_ID", "https://example.com", "foo bar"):

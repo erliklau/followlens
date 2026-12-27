@@ -3,7 +3,7 @@ Planning baseline 2026-12-27; proposed targets, not commitments.
 
 | Version | Outcome | Acceptance criteria | Status |
 |---|---|---|---|
-| 0.1.0 | Foundation and official MCP feasibility | Local scaffold builds; unit tests pass; actual ChatGPT account connectivity verified; GitHub CI success | Local scaffold tested, live/CI pending |
+| 0.1.0 | Foundation and official MCP feasibility | Local scaffold builds; unit tests pass; actual ChatGPT account connectivity verified; GitHub CI success | Initial CI passed; actual ChatGPT connection pending |
 | 0.2.0 | Authorized personal account | Secure OAuth succeeds; identity verified; read-only tool inventory checked; no paid API calls without approval | Pending |
 | 0.3.0 | First real research result | Follows verified; bounded query; relevant original post links, date, author & coverage; actual cost recorded | Pending |
 | 0.4.0 | Repeatable personal workflow and discoverability | Owner can repeat natural-language searches; direct, indirect and negative prompt set passes; listing copy matches supported features | Pending |
