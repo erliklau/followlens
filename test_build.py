@@ -1,5 +1,7 @@
 import json
 import pathlib
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -46,6 +48,18 @@ class BuildTests(unittest.TestCase):
         for invalid in ("", "YOUR_OAUTH2_CLIENT_ID", "https://example.com", "foo bar"):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 config(invalid)
+
+    def test_experiment_cli_requires_explicit_opt_in(self):
+        script = pathlib.Path(__file__).with_name("build.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "fixture.zip"
+            args = [sys.executable, str(script), "--client-id", "example_client_123", "--output", str(target)]
+            refused = subprocess.run(args, capture_output=True, text=True, check=False)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertFalse(target.exists())
+            approved = subprocess.run(args + ["--personal-validation"], capture_output=True, text=True, check=False)
+            self.assertEqual(approved.returncode, 0, approved.stderr)
+            self.assertTrue(target.exists())
 
     def test_package(self):
         with tempfile.TemporaryDirectory() as temp:

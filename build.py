@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a personal plugin ZIP after registering a public X OAuth client."""
+"""Build an isolated personal-validation ZIP, NOT a directory submission."""
 import argparse
 import json
 import pathlib
@@ -42,8 +42,10 @@ def build(client_id, output, persistent=False, bookmarks=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--personal-validation", action="store_true", required=True,
+                   help="Acknowledge this is not the public product or permission to call X")
     p.add_argument("--client-id", required=True, help="Public OAuth 2.0 Client ID, not client secret or app-only token")
-    p.add_argument("--output", default="followlens-0.1.0.zip")
+    p.add_argument("--output", default="followlens-personal-validation-0.1.0.zip")
     p.add_argument("--bookmarks", action="store_true", help="Opt in to bookmark.read for bookmark research")
     p.add_argument("--persistent", action="store_true", help="Request offline.access for refresh tokens")
     a = p.parse_args()

@@ -14,7 +14,9 @@ Status: 2026-12-28 (Asia/Shanghai). V0.1.0 is a development preview, not a live 
 | Following list in hosted MCP | Unknown | X docs list user and timeline tools but do not explicitly list following-list support; [official REST following endpoint](https://docs.x.com/x-api/users/get-the-users-the-authenticated-user-follows) exists but is not proof of MCP exposure |
 | Research and billing | Pending | No paid X API operation performed |
 
-## Live verification sequence
+Previous personal validation sequence (superseded as the release path; this remains an optional experiment after provider permission).
+
+## Historical live verification sequence
 
 1. Confirm actual account has an eligible external MCP connection or ZIP import path; record UI capability and actual callback URI, without account-specific data in Git.
 2. Register a dedicated OAuth public client with the correct X callback URI. Only request tweet.read, users.read and follows.read for the first search. Bookmarks and refresh scopes are independently opt-in. Never commit secrets or generated account-specific configuration.
@@ -22,4 +24,11 @@ Status: 2026-12-28 (Asia/Shanghai). V0.1.0 is a development preview, not a live 
 4. Before data reads, confirm limits and explicit budget. Ask for approval before any paid X API calls. Start with identity verification, then one bounded following-list page, then a small relevant post search. Record actual costs and coverage; use redacted observations, never raw credentials or personal data.
 5. If following-list access is absent, do not equate home timeline or general X search with followed-author research. Determine the precise missing capability before considering a focused official-API adapter.
 
-No new backend, account registration, subscription, or public plugin submission should be started solely on the basis of documentation. If an authorization/UI/billing dependency is blocked, report it and keep the relevant version pending.
+Production use must follow the public-directory gates in publication.md, including approved X disclosure and cost. An actual user-account custom MCP UI remains unverified, but is no longer the primary product dependency. No real X data has been accessed.
+
+## Public-product baseline (2026-12-28)
+- [CI run #2](https://github.com/erliklau/followlens/actions/runs/52136214953) passed seven tests on 0bafd45bc231fc88abfdbc593c703682a5dafc96.
+- Documentation verified: OpenAI production HTTPS host challenge, no generic unofficial connectors, developer identity, review materials and scans; see publication.md.
+- X policy reviewed: binding use-case disclosure and approval; limits on third-party redistribution and use outside approved scope; required tier changes at scale. Current permission for our commercial ChatGPT research and data flow: **unconfirmed, blocks real integration**.
+- Offline synthetic research core implemented: one bounded recent-search plan, conservative zero-default budget; tests exercise membership, visibility, ranking, coverage, no raw text export, validation and bounds. This does not validate API fields, query execution, price, OAuth, or public submission.
+- Production server/domain, publisher verification, OAuth, provider approval, live API billing and review: pending.

@@ -1,31 +1,34 @@
 # FollowLens — product strategy v0.1
-Status: proposed implementation plan, 2026-12-27.
+Status: public-directory development baseline, 2026-12-28; no deployment or provider approval yet.
 
 ## North star
 **See what matters.** Turn the personal network a user already follows into a useful, searchable information source for AI. A user should be able to express a need in natural language without already knowing the FollowLens name.
 
-Initial scope: X/Twitter account owner's authorized following network, public/authenticated eligible posts, and eventually bookmarks. First validate a personal account and a real research question. Do not treat a follow list as unlimited access to all historic posts.
+Initial scope: authorized X/Twitter following network and eligible public posts only; bookmarks may follow after review. First validate a personal account and a real research question. Do not treat a follow list as unlimited access to all historic posts.
 
 ## Core job
 "Search posts from people I follow about this topic and give me evidence I can verify."
 Examples: legitimate remote learning programs, developer opportunities, product research, and news from selected technology accounts.
 
-A valid answer indicates which authors and time window were searched; verified authorship/membership; original source links and dates; uncertainty, partial coverage, or absence of results. Claims about eligibility, finance or safety require authoritative verification. Do not substitute global search silently.
+A valid answer reports the selected time window, verified following membership, bounded coverage, and original source references where permitted. Author details, post content, summaries and dates may only cross the service boundary with confirmed permission. Never assert full coverage. Claims about eligibility, finance or safety require authoritative verification. Do not substitute global search silently.
 
-## Two development tracks
-Personal validation (0.1–0.3): reuse the official read-only hosted X MCP; use xurl for local authentication bridging when required; use the official XDK only if endpoint gaps justify it. Validate with the project owner's real account before introducing a backend.
-Productization (0.4–1.0): minimize user steps; use our registered developer application and scoped OAuth when viable. A user should not need a developer account or API secrets. Validate the provider's OAuth, cost, terms, privacy, and target ChatGPT plan support before implementing a proxy. If direct MCP cannot meet onboarding or budget guarantees, introduce only a focused authenticated adapter.
+## Public listing is the primary track
 
-## Architecture decision rule
-1. Use official hosted MCP when it meets the required tool and authorization contract.
-2. If a verified gap exists, add a read-only service exposing focused capabilities: connection status, following-network search, and bounded post retrieval. Reuse official auth/SDK where suitable, not a bulk third-party fork.
-3. Only then consider persistent monitoring and an index if necessary; respect deletion/revocation and platform data terms. No unsolicited background polling.
-4. Do not collect account passwords, cookies, private messages or unnecessary profiles. No write permissions in V0.x. No second provider before the first one has evidence of value.
+A remote MCP plugin requires a verified developer identity, a stable HTTPS endpoint and verification of its host, successful tool scan, disclosure and review. Our private direct-X MCP experiment does not meet those requirements and is optional, rather than a dependency for public development.
+
+Build one focused research service with narrow tasks: budgeted thematic search of a user's authorized following network, reliable membership verification, relevance-ranked references, transparent coverage. Directly integrate approved official X APIs; do not expose generic API relay tools. ChatGPT should be able to present useful findings only to the authorized user and only in an approved data form. Detailed analysis/transmission to ChatGPT is a provider-approval gate, not a resolved assumption.
+
+### Architecture boundaries
+- Offline research engine (now): synthetic data only, explicit budget, constrained search plan, verify public followed authors, rank relevant originals, return synthetic references and coverage, no network.
+- Production service (later): our controlled HTTPS domain, official APIs, user-scoped OAuth, provider-enforced and app-level budgets, per-user identity isolation, revocation and deletion. No persistent post store by default. The exact OAuth architecture must be validated before implementing live token exchange.
+- Submissions: only after X approval of the described commercial/AI use including permissible disclosures, approved access tier and OpenAI review preparation. Product value is search relevance and evidence/coverage, not unrestricted X access.
+- No credentials in Git or conversations. No raw X API passthrough, private posts, data reselling, training, fine-tuning, unauthorized redistribution or automation. No second provider until validated.
+- Only consider additional infrastructure if required by observed use and compliance. No scheduler or persistent index at this stage.
 
 ## Commercial hypotheses (not decided)
 - Users pay for completed information research and repeated value, not merely an API wrapper.
 - Candidate models to validate: limited trial + subscription with quota; usage-based research credits. No price set yet; no automatic recharge.
-- Compute cost per successful query = attributable X API reads + hosting + marginal inference/support costs. Use real measurements, not assumed free API.
+- Compute cost per successful query = attributable X API reads + hosting + marginal inference/support costs. Use ordinary commercial rates until the actual app's billing is measured. Owned Reads discounts are not assumed for end users, and daily deduplication is not a hard guarantee.
 - Set hard query/user budgets at enforcement points; cap fan-out and pagination. Confirmation before material expansion. A metadata instruction is not a hard billing limit.
 - Privacy: isolate each account; minimize storage; provide disconnect/revoke flow; define retention and deletion before public beta.
 

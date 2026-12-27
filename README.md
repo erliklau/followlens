@@ -1,48 +1,37 @@
-# FollowLens V0.1.0
+# FollowLens V0.1.0 — See what matters.
 
-个人 X 关注网络检索插件的最小实现。**开发预览；不是已授权、已安装或经线上验证的插件。** 不需要自建服务器；优先复用 X 官方 MCP。
+**目标：在 ChatGPT 官方插件市场公开上架的关注网络研究产品。** 用户授权自己的 X 账号后，按主题从关注网络中筛选相关内容，返回可核实的来源和明确的覆盖范围；无需用户创建开发者应用。
 
-## 最短验证路径（不必运行本项目的代码）
-1. 在网页端打开 https://chatgpt.com/plugins ，检查是否有“Add custom MCP server / 添加自定义 MCP 服务器”，或“Add ZIP file”。
-2. 在 https://console.x.com/ 创建 X 开发者应用；OAuth 2.0 选择公共客户端（Native App），开启只读权限。仅在页面明确提供 ChatGPT 实际 OAuth 回调 URL 后，将其精确登记在 X 控制台。不要猜测回调地址。填写真实的用途说明：仅为授权用户查询关注网络与公开帖子。
-3. 配置连接名称 FollowLens，MCP URL 为 https://api.x.com/mcp?read_only=true ，认证 OAuth 2.0，使用已注册的公开 Client ID；不提交账号密码、API Secret 或 access token 到对话。
-4. 若支持选择授权范围，选择 tweet.read / users.read / follows.read；bookmark.read 仅在需要收藏查询时启用。offline.access 仅在确需长期授权并同意时添加。
-5. 完成 X 账号授权并检查连接显示的工具。发现不支持关注列表时，不得把全站搜索冒充关注网络。
-6. 确认 X API 余额、费用、查询范围，并得到付费读取批准后，再验证当前账号、关注列表与小样本帖子检索。没有必要立即充值，也不要开启自动充值。
+当前为离线开发预览：未上线、未建立真实账户连接、未获 X 对产品用途和内容披露的确认、未提交插件审核。现有的 X 官方 MCP 直连实验不是上架架构。
 
-## 可选：构建个人插件 ZIP
-
-本源码包包含 portable manifest、技能和配置生成器。**本源码压缩包不是可直接导入且可运行的插件 ZIP**。只有在拥有实际的 OAuth Client ID 后，生成器才会生成包含 mcp.json 的插件包。实际导入和 OAuth 支持仍取决于账户功能及注册回调 URL。
+## 本地验证（无网络、无凭证、无费用）
 
 ```sh
 python -m unittest -v
-python build.py --client-id ACTUAL_PUBLIC_CLIENT_ID --output followlens-0.1.0.zip
 ```
 
-默认只请求 tweet.read / users.read / follows.read，关闭默认额外范围。收藏查询可通过 --bookmarks 显式申请 bookmark.read；如确实需要持久连接，可以用 --persistent 显式申请 offline.access。生成器采用公开客户端方案，未测试 confidential client。切勿将密钥放进生成的 ZIP 或提交到版本控制。
+`research.py` 是离线核心：只接受明确标记的虚构账号与帖子；预算不足即拒绝计划；按时间、已关注作者、公开性、原创及主题限制结果；返回虚构 ID 和覆盖信息，不返回原文。默认零预算；测试示例用普通费率估算一条身份读取、10 个关注账号和最多 20 条帖子，$0.21。并非 API 或账单测试，不产生费用，不承诺实际生产支出上限。
 
-## 验收清单
-- [x] 初始 GitHub CI 成功（[Run #1](https://github.com/erliklau/followlens/actions/runs/52132540173)；6 项单元测试通过，不代表真实 X 接入成功）
-- [ ] ChatGPT Plus 实际页面支持所需的自定义 MCP / 导入功能
-- [ ] X OAuth 2.0 公共客户端及实际回调 URL 注册
-- [ ] 授权后服务可成功初始化且列出工具（无写入工具）
-- [ ] 验证当前用户与指定账户一致
-- [ ] 获取关注列表（核查分页、权限和覆盖范围）
-- [ ] 小规模关注作者检索（原帖链接、日期、作者、覆盖范围）
-- [ ] 费用与限流检查：遇预算或权限问题停止
-- [ ] 实际账户验收通过后，才宣布 V0.1 可用
+## 上架路径
 
-## 依据
-- X 官方 MCP: https://docs.x.com/tools/mcp
-- X API 价格: https://docs.x.com/x-api/getting-started/pricing
-- X 认证: https://docs.x.com/fundamentals/authentication/overview
-- ChatGPT MCP 接入: https://developers.openai.com/api/docs/guides/custom-mcp-server
-- 插件打包: https://developers.openai.com/plugins/build/plugins
-- 账号可用性: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+1. 验证 X 官方 API 对实际商用及 AI 分析/内容披露用途的许可、适用访问层级与费用。未确认前仅使用合成样例；不向 ChatGPT 传送真实 X 数据。
+2. 经批准后建设受控 HTTPS 域名下的最小研究 MCP 服务，支持用户级 OAuth、仅授权只读访问、预算预留、取消授权和数据隔离；非通用 API 转发。
+3. 验证首个真实搜索、来源/覆盖及账单，再验证多用户和小规模试点。
+4. 验证开发者身份、MCP 域名挑战、工具扫描；准备隐私、条款、支持、产品站点、演示和测试，用真实证据提交 OpenAI 审核。
+5. 审核通过后，经所有者同意公开发布。
 
-## 不在本版本
-没有新增数据库、独立后端、支付、订阅、后台自动扫描、发布动作或公开市场提交。真实账户与在线集成效果尚未验证。若官方 MCP 不具备关注列表或成本控制能力，再评估必要的代理层。
+详见 [公开上架和合规门槛](docs/publication.md)、[路线图](docs/roadmap.md)、[验证证据](docs/verification.md)、[产品策略](docs/product.md)、[发现策略](docs/discovery.md)。
 
-## 产品及工程规划
+## 保留实验：个人官方 MCP 连接
 
-见 [产品策略](docs/product.md)、[版本路线](docs/roadmap.md)、[发现及验证](docs/discovery.md) 与 [实际接入验收记录](docs/verification.md)。
+此前的 `build.py`、`plugin.json` 和技能保留为独立技术实验；不能当作最终目录提交包，也不构成对实际 X 访问的许可。见 [验证记录](docs/verification.md)。只有在获得相应许可、具备真实注册的公开 OAuth Client ID 与实际回调 URI 后才可尝试：
+
+```sh
+python build.py --personal-validation --client-id ACTUAL_PUBLIC_CLIENT_ID
+```
+
+默认不请求收藏或刷新权限；选项 `--bookmarks` 和 `--persistent` 须另行批准。切勿提交账号配置、密码、令牌或密钥。生产插件需基于我们自己的已验证 MCP 端点重新打包。
+
+## 不在当前阶段
+
+无真实 X 调用、生产 MCP、OAuth 实现、数据库、订阅、自动扫描、付费、上架申请或公开发布。源码在 GitHub 公开不等于产品上架；尚未决定源码许可。

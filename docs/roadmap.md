@@ -1,21 +1,21 @@
 # Version roadmap — FollowLens
-Planning baseline 2026-12-27; proposed targets, not commitments.
+Public-directory baseline 2026-12-28. Revised with owner agreement to prioritize a public product. The original personal ChatGPT Plus connection gate is superseded for V0.1 and remains unverified; no previous live milestone is claimed complete.
 
 | Version | Outcome | Acceptance criteria | Status |
 |---|---|---|---|
-| 0.1.0 | Foundation and official MCP feasibility | Local scaffold builds; unit tests pass; actual ChatGPT account connectivity verified; GitHub CI success | Initial CI passed; actual ChatGPT connection pending |
-| 0.2.0 | Authorized personal account | Secure OAuth succeeds; identity verified; read-only tool inventory checked; no paid API calls without approval | Pending |
-| 0.3.0 | First real research result | Follows verified; bounded query; relevant original post links, date, author & coverage; actual cost recorded | Pending |
-| 0.4.0 | Repeatable personal workflow and discoverability | Owner can repeat natural-language searches; direct, indirect and negative prompt set passes; listing copy matches supported features | Pending |
-| 0.5.0 | Low-friction multi-user onboarding | User needs only their own X authorization, not developer setup; account isolation/revocation tested; server-side cost ceilings validated; no unnecessary backend | Pending |
-| 0.6.0 | Private pilot | 10 consented test users proposed; first-success and 7-day return tracked; failure and cost data reviewed; privacy and security gates pass | Pending |
-| 0.7.0 | Optional repeat-use monitoring | User opts into topics, cadence, budget and delivery; cost and rate limits enforced; monitoring useful relative to on-demand research | Conditional on pilot evidence |
-| 0.9.0 | Publication-ready plugin | Directory preparation; verified developer and test credentials; policy/privacy/support, desktop/mobile tests; truthful listing; approval and publication requested only with user consent | Pending |
-| 1.0.0 | Product launch and sustainable economics | Approved listing; onboarding and reliability verified; repeat usage and unit economics documented; candidate pricing tested; no guaranteed algorithmic placement | Pending |
+| 0.1.0 | Public-product foundation and offline research core | Verified submission constraints; typed synthetic search, strict bounds, conservative budget plan, no data disclosure; local tests and GitHub CI | Implemented; local tests passed; [CI evidence](https://github.com/erliklau/followlens/actions) determines completion |
+| 0.2.0 | Provider and developer feasibility | X approval for actual commercial/AI use and allowed output, access tier and cost confirmed; developer submission identity and controlled-domain plan verified; minimal authenticated MCP architecture validated locally; real OAuth only after approval | Pending |
+| 0.3.0 | First real research result | Authorized current identity and follow membership, bounded real query, allowed verifiable references with coverage; actual cost recorded; no unsupported claims | Pending |
+| 0.4.0 | Repeatable workflow and discoverability | Direct, indirect and negative prompts; useful result with approved content handling; listing copy truthful; verified testing via developer submission environment | Pending |
+| 0.5.0 | Multi-user onboarding | User only authorizes own X account, no developer setup; account isolation, revocation, data minimization, hard budget enforcement; HTTPS domain and MCP validation | Pending |
+| 0.6.0 | Private pilot | 10 consenting users proposed; first-success and 7-day return; cost and failure rates; confirm X access tier permits pilot | Pending |
+| 0.7.0 | Optional opt-in monitoring | Only if provider allows and real pilot evidence warrants; user opts into cadence, costs and delivery; deletion/revocation and limits enforced | Conditional |
+| 0.9.0 | Directory submission ready | Verified publisher; production domain verification, current tool scan, privacy/terms/support/site, test account, demo and positive/negative cases; approval to submit | Pending |
+| 1.0.0 | Approved launch and economics | Approved submission and publication with owner consent; user onboarding, retention and measured unit economics; compliant pricing, no guaranteed placement | Pending |
 
 Dependency gates:
-- Do not treat local tests as successful account integration or CI.
-- 0.3.0 is the first actual user-value milestone.
-- Do not build general-purpose data collection, vectors, a database, or a multi-platform abstraction before evidence warrants the extra complexity.
-- 0.7.0 is optional and may be dropped. Publishing should not wait for monitoring if the validated core research product is complete.
-- Advance versions only when the required evidence is available; if waiting on CI, external user input, or authorization, report the blocker rather than claiming completion.
+- Offline tests and CI are not real OAuth, live query, confirmed policy permission or product launch.
+- X content disclosure, commercial-use approval and pricing/tier are early go/no-go decisions. Do not proceed with actual X access or a public launch if these are unresolved. An IDs-only variant is a candidate, not permission or an equivalent experience.
+- 0.3.0 is the first actual user-value milestone. Validate the core before persistent monitoring, cross-platform abstractions, indexes, or billing systems.
+- Do not expand pilot or release until provider access tier and policy match intended scale. Public submission and deployment require owner approval.
+- Advance versions only when the required evidence is available. Mark external dependencies explicitly.
