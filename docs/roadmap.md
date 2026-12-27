@@ -3,8 +3,8 @@ Public-directory baseline 2026-12-28. Revised with owner agreement to prioritize
 
 | Version | Outcome | Acceptance criteria | Status |
 |---|---|---|---|
-| 0.1.0 | Public-product foundation and offline research core | Verified submission constraints; typed synthetic search, strict bounds, conservative budget plan, no data disclosure; local tests and GitHub CI | Implemented; local tests passed; [CI evidence](https://github.com/erliklau/followlens/actions) determines completion |
-| 0.2.0 | Provider and developer feasibility | X approval for actual commercial/AI use and allowed output, access tier and cost confirmed; developer submission identity and controlled-domain plan verified; minimal authenticated MCP architecture validated locally; real OAuth only after approval | Pending |
+| 0.1.0 | Public-product foundation and offline research core | Verified submission constraints; typed synthetic search, strict bounds, conservative budget plan, no data disclosure; local tests and GitHub CI | Complete: [CI #3](https://github.com/erliklau/followlens/actions/runs/52138796123), 17 tests passed; no live integration |
+| 0.2.0 | Provider and developer feasibility | X approval for actual commercial/AI use and allowed output, access tier and cost confirmed; developer submission identity and controlled-domain plan verified; minimal authenticated MCP architecture validated locally; real OAuth only after approval | Local authenticated protocol prototype implemented; provider and publisher evidence pending |
 | 0.3.0 | First real research result | Authorized current identity and follow membership, bounded real query, allowed verifiable references with coverage; actual cost recorded; no unsupported claims | Pending |
 | 0.4.0 | Repeatable workflow and discoverability | Direct, indirect and negative prompts; useful result with approved content handling; listing copy truthful; verified testing via developer submission environment | Pending |
 | 0.5.0 | Multi-user onboarding | User only authorizes own X account, no developer setup; account isolation, revocation, data minimization, hard budget enforcement; HTTPS domain and MCP validation | Pending |

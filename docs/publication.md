@@ -34,7 +34,7 @@ Sources: [submission process](https://developers.openai.com/plugins/deploy/submi
 - Verified developer/publishing identity and submission permission in OpenAI Platform Dashboard.
 - One stable public HTTPS MCP endpoint under our control. The exact challenge supplied by the portal must be served at the required well-known URL; do not use X's host, a temporary tunnel or invented token. Select domain and infrastructure later with owner authorization. Official direct X MCP is a technical experiment, not a directory package.
 - Narrow research capability, not an unofficial connector or raw-data relay. Actual authenticated user consent and isolation; no tool allowing arbitrary calls, credentials in payloads or unrestricted methods. OAuth 2.1/MCP transport and provider account linkage must be designed and verified before public deployment.
-- Metadata and honest tool descriptions; accurately annotated read-only, destructive and open-world hints with justifications. Current tool scan, skill scans, privacy/terms/support/website URLs, demo, release notes, review test account, exactly five positive and three negative cases per current validation guide. No public submission until checks pass and user approves.
+- Metadata and honest tool descriptions; accurate explicit read-only, destructive and open-world hints. The current guidelines say justifications are no longer required; the submission-error reference still mentions them, so confirm the actual portal validation. Current tool scan, skill scans, privacy/terms/support/website URLs, demo, release notes, review test account, exactly five positive and three negative cases per current validation guide. No public submission until checks pass and user approves.
 - Developer verification and production deployment remain pending. No private Plus custom MCP UI prerequisite; operator test on approved developer workflow.
 - Privacy policy must reflect the actual implemented data lifecycle and external recipients. Before publishing that policy, determine publisher identity, support contact, permitted fields, retention, revocation, deletion, and incident handling; do not publish placeholder legal claims.
 
@@ -52,6 +52,8 @@ Negative:
 3. Budget exceeded or unbounded historical scan: stop before read and report boundary.
 
 These are proposed marketplace test cases; offline unit tests do not constitute completed review cases. A live verification matrix must be populated with actual results.
+
+See [authorization and provider onboarding](authorization.md) for the concrete application evidence gate and local-only MCP protocol test.
 
 ## 5. Decision
 

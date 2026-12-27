@@ -1,0 +1,4 @@
+# Official MCP Python SDK v1 maintenance line, verified in development.
+# Prototype dependency only; reevaluate the supported SDK before production.
+mcp==1.29.0
+httpx==0.28.1

@@ -32,3 +32,9 @@ Production use must follow the public-directory gates in publication.md, includi
 - X policy reviewed: binding use-case disclosure and approval; limits on third-party redistribution and use outside approved scope; required tier changes at scale. Current permission for our commercial ChatGPT research and data flow: **unconfirmed, blocks real integration**.
 - Offline synthetic research core implemented: one bounded recent-search plan, conservative zero-default budget; tests exercise membership, visibility, ranking, coverage, no raw text export, validation and bounds. This does not validate API fields, query execution, price, OAuth, or public submission.
 - Production server/domain, publisher verification, OAuth, provider approval, live API billing and review: pending.
+
+
+## V0.2.0 local authenticated MCP prototype
+- Official MCP Python SDK 1.29.0 maintenance line; test transport is in-process ASGI with .invalid host, not a reachable or submitted endpoint. Uses Streamable HTTP, client initialization, tools/list, tools/call, protected-resource discovery and middleware HTTP 401 responses.
+- Tested scope, audience, expiry, unknown subject, absent/invalid credentials, subject resolution independent of tool arguments, separate account fixtures, concurrent reservation, zero/exhausted budget and revocation. Whole ledger is process-memory simulation only. No X credentials, user content, network calls, external identity provider or paid operations.
+- Production authorization and provider-use evidence remain pending. The prototype has no production launch switch and must not be deployed. See authorization.md for remaining decisions.
